@@ -1,5 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
+    <TargetFrameworks>net8.0;net8.0-windows10.0.19041</TargetFrameworks>
+    <!--<TargetFrameworks>$(WindowsTargetFrameworks)</TargetFrameworks>-->
     <TargetFrameworks>$(BasicTargetFrameworks);$(WindowsTargetFrameworks)</TargetFrameworks>
     <PackagingGroup>SkiaSharp</PackagingGroup>
     <Title>$(PackagingGroup) - Native Assets for Win32</Title>
@@ -7,7 +9,7 @@
   </PropertyGroup>
   <ItemGroup>
     <NativeWindowsPackageFile Include="..\..\output\native\windows\x64\libSkiaSharp*" RuntimeIdentifier="win-x64" />
-    <NativeWindowsPackageFile Include="..\..\output\native\windows\x86\libSkiaSharp*" RuntimeIdentifier="win-x86" />
+    <NativeWindowsPackageFile Include="..\..\output\native\windows\x64\libSkiaSharp*" RuntimeIdentifier="win10-x64" />
     <NativeWindowsPackageFile Include="..\..\output\native\windows\arm64\libSkiaSharp*" RuntimeIdentifier="win-arm64" />
   </ItemGroup>
   <Target Name="IncludeAdditionalTfmSpecificPackageFiles">

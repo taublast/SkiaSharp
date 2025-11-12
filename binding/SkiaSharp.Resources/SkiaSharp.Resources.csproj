@@ -1,6 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFrameworks>$(AllTargetFrameworks)</TargetFrameworks>
+    <TargetFrameworks>net8.0;net8.0-windows10.0.19041</TargetFrameworks>
+    <!--<TargetFrameworks>$(AllTargetFrameworks)</TargetFrameworks>-->
     <RootNamespace>SkiaSharp.Resources</RootNamespace>
     <AssemblyName>SkiaSharp.Resources</AssemblyName>
     <PackagingGroup>SkiaSharp.Resources</PackagingGroup>
