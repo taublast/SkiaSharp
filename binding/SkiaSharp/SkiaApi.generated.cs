@@ -45,6 +45,10 @@ using sk_imagefilter_t = System.IntPtr;
 using sk_manageddrawable_t = System.IntPtr;
 using sk_managedtracememorydump_t = System.IntPtr;
 using sk_maskfilter_t = System.IntPtr;
+using sk_mesh_index_buffer_t = System.IntPtr;
+using sk_mesh_t = System.IntPtr;
+using sk_mesh_vertex_buffer_t = System.IntPtr;
+using sk_meshspecification_t = System.IntPtr;
 using sk_nodraw_canvas_t = System.IntPtr;
 using sk_nvrefcnt_t = System.IntPtr;
 using sk_nway_canvas_t = System.IntPtr;
@@ -2546,6 +2550,25 @@ namespace SkiaSharp
 		private static Delegates.sk_canvas_draw_link_destination_annotation sk_canvas_draw_link_destination_annotation_delegate;
 		internal static void sk_canvas_draw_link_destination_annotation (sk_canvas_t t, SKRect* rect, sk_data_t value) =>
 			(sk_canvas_draw_link_destination_annotation_delegate ??= GetSymbol<Delegates.sk_canvas_draw_link_destination_annotation> ("sk_canvas_draw_link_destination_annotation")).Invoke (t, rect, value);
+		#endif
+
+		// void sk_canvas_draw_mesh(sk_canvas_t* ccanvas, const sk_mesh_t* mesh, sk_blender_t* blender, const sk_paint_t* paint)
+		#if !USE_DELEGATES
+		#if USE_LIBRARY_IMPORT
+		[LibraryImport (SKIA)]
+		internal static partial void sk_canvas_draw_mesh (sk_canvas_t ccanvas, sk_mesh_t mesh, sk_blender_t blender, sk_paint_t paint);
+		#else // !USE_LIBRARY_IMPORT
+		[DllImport (SKIA, CallingConvention = CallingConvention.Cdecl)]
+		internal static extern void sk_canvas_draw_mesh (sk_canvas_t ccanvas, sk_mesh_t mesh, sk_blender_t blender, sk_paint_t paint);
+		#endif
+		#else
+		private partial class Delegates {
+			[UnmanagedFunctionPointer (CallingConvention.Cdecl)]
+			internal delegate void sk_canvas_draw_mesh (sk_canvas_t ccanvas, sk_mesh_t mesh, sk_blender_t blender, sk_paint_t paint);
+		}
+		private static Delegates.sk_canvas_draw_mesh sk_canvas_draw_mesh_delegate;
+		internal static void sk_canvas_draw_mesh (sk_canvas_t ccanvas, sk_mesh_t mesh, sk_blender_t blender, sk_paint_t paint) =>
+			(sk_canvas_draw_mesh_delegate ??= GetSymbol<Delegates.sk_canvas_draw_mesh> ("sk_canvas_draw_mesh")).Invoke (ccanvas, mesh, blender, paint);
 		#endif
 
 		// void sk_canvas_draw_named_destination_annotation(sk_canvas_t* t, const sk_point_t* point, sk_data_t* value)
@@ -8451,6 +8474,298 @@ namespace SkiaSharp
 		private static Delegates.sk_matrix_try_invert sk_matrix_try_invert_delegate;
 		internal static bool sk_matrix_try_invert (SKMatrix* matrix, SKMatrix* result) =>
 			(sk_matrix_try_invert_delegate ??= GetSymbol<Delegates.sk_matrix_try_invert> ("sk_matrix_try_invert")).Invoke (matrix, result);
+		#endif
+
+		#endregion
+
+		#region sk_mesh.h
+
+		// void sk_mesh_delete(sk_mesh_t* mesh)
+		#if !USE_DELEGATES
+		#if USE_LIBRARY_IMPORT
+		[LibraryImport (SKIA)]
+		internal static partial void sk_mesh_delete (sk_mesh_t mesh);
+		#else // !USE_LIBRARY_IMPORT
+		[DllImport (SKIA, CallingConvention = CallingConvention.Cdecl)]
+		internal static extern void sk_mesh_delete (sk_mesh_t mesh);
+		#endif
+		#else
+		private partial class Delegates {
+			[UnmanagedFunctionPointer (CallingConvention.Cdecl)]
+			internal delegate void sk_mesh_delete (sk_mesh_t mesh);
+		}
+		private static Delegates.sk_mesh_delete sk_mesh_delete_delegate;
+		internal static void sk_mesh_delete (sk_mesh_t mesh) =>
+			(sk_mesh_delete_delegate ??= GetSymbol<Delegates.sk_mesh_delete> ("sk_mesh_delete")).Invoke (mesh);
+		#endif
+
+		// bool sk_mesh_get_is_valid(const sk_mesh_t* mesh)
+		#if !USE_DELEGATES
+		#if USE_LIBRARY_IMPORT
+		[LibraryImport (SKIA)]
+		[return: MarshalAs (UnmanagedType.I1)]
+		internal static partial bool sk_mesh_get_is_valid (sk_mesh_t mesh);
+		#else // !USE_LIBRARY_IMPORT
+		[DllImport (SKIA, CallingConvention = CallingConvention.Cdecl)]
+		[return: MarshalAs (UnmanagedType.I1)]
+		internal static extern bool sk_mesh_get_is_valid (sk_mesh_t mesh);
+		#endif
+		#else
+		private partial class Delegates {
+			[UnmanagedFunctionPointer (CallingConvention.Cdecl)]
+			[return: MarshalAs (UnmanagedType.I1)]
+			internal delegate bool sk_mesh_get_is_valid (sk_mesh_t mesh);
+		}
+		private static Delegates.sk_mesh_get_is_valid sk_mesh_get_is_valid_delegate;
+		internal static bool sk_mesh_get_is_valid (sk_mesh_t mesh) =>
+			(sk_mesh_get_is_valid_delegate ??= GetSymbol<Delegates.sk_mesh_get_is_valid> ("sk_mesh_get_is_valid")).Invoke (mesh);
+		#endif
+
+		// sk_mesh_index_buffer_t* sk_mesh_index_buffer_copy(const sk_mesh_index_buffer_t* buffer)
+		#if !USE_DELEGATES
+		#if USE_LIBRARY_IMPORT
+		[LibraryImport (SKIA)]
+		internal static partial sk_mesh_index_buffer_t sk_mesh_index_buffer_copy (sk_mesh_index_buffer_t buffer);
+		#else // !USE_LIBRARY_IMPORT
+		[DllImport (SKIA, CallingConvention = CallingConvention.Cdecl)]
+		internal static extern sk_mesh_index_buffer_t sk_mesh_index_buffer_copy (sk_mesh_index_buffer_t buffer);
+		#endif
+		#else
+		private partial class Delegates {
+			[UnmanagedFunctionPointer (CallingConvention.Cdecl)]
+			internal delegate sk_mesh_index_buffer_t sk_mesh_index_buffer_copy (sk_mesh_index_buffer_t buffer);
+		}
+		private static Delegates.sk_mesh_index_buffer_copy sk_mesh_index_buffer_copy_delegate;
+		internal static sk_mesh_index_buffer_t sk_mesh_index_buffer_copy (sk_mesh_index_buffer_t buffer) =>
+			(sk_mesh_index_buffer_copy_delegate ??= GetSymbol<Delegates.sk_mesh_index_buffer_copy> ("sk_mesh_index_buffer_copy")).Invoke (buffer);
+		#endif
+
+		// size_t sk_mesh_index_buffer_get_size(const sk_mesh_index_buffer_t* buffer)
+		#if !USE_DELEGATES
+		#if USE_LIBRARY_IMPORT
+		[LibraryImport (SKIA)]
+		internal static partial /* size_t */ IntPtr sk_mesh_index_buffer_get_size (sk_mesh_index_buffer_t buffer);
+		#else // !USE_LIBRARY_IMPORT
+		[DllImport (SKIA, CallingConvention = CallingConvention.Cdecl)]
+		internal static extern /* size_t */ IntPtr sk_mesh_index_buffer_get_size (sk_mesh_index_buffer_t buffer);
+		#endif
+		#else
+		private partial class Delegates {
+			[UnmanagedFunctionPointer (CallingConvention.Cdecl)]
+			internal delegate /* size_t */ IntPtr sk_mesh_index_buffer_get_size (sk_mesh_index_buffer_t buffer);
+		}
+		private static Delegates.sk_mesh_index_buffer_get_size sk_mesh_index_buffer_get_size_delegate;
+		internal static /* size_t */ IntPtr sk_mesh_index_buffer_get_size (sk_mesh_index_buffer_t buffer) =>
+			(sk_mesh_index_buffer_get_size_delegate ??= GetSymbol<Delegates.sk_mesh_index_buffer_get_size> ("sk_mesh_index_buffer_get_size")).Invoke (buffer);
+		#endif
+
+		// sk_mesh_index_buffer_t* sk_mesh_index_buffer_make(const void* data, size_t size)
+		#if !USE_DELEGATES
+		#if USE_LIBRARY_IMPORT
+		[LibraryImport (SKIA)]
+		internal static partial sk_mesh_index_buffer_t sk_mesh_index_buffer_make (IntPtr data, /* size_t */ IntPtr size);
+		#else // !USE_LIBRARY_IMPORT
+		[DllImport (SKIA, CallingConvention = CallingConvention.Cdecl)]
+		internal static extern sk_mesh_index_buffer_t sk_mesh_index_buffer_make (IntPtr data, /* size_t */ IntPtr size);
+		#endif
+		#else
+		private partial class Delegates {
+			[UnmanagedFunctionPointer (CallingConvention.Cdecl)]
+			internal delegate sk_mesh_index_buffer_t sk_mesh_index_buffer_make (IntPtr data, /* size_t */ IntPtr size);
+		}
+		private static Delegates.sk_mesh_index_buffer_make sk_mesh_index_buffer_make_delegate;
+		internal static sk_mesh_index_buffer_t sk_mesh_index_buffer_make (IntPtr data, /* size_t */ IntPtr size) =>
+			(sk_mesh_index_buffer_make_delegate ??= GetSymbol<Delegates.sk_mesh_index_buffer_make> ("sk_mesh_index_buffer_make")).Invoke (data, size);
+		#endif
+
+		// sk_mesh_t* sk_mesh_make(sk_meshspecification_t* spec, sk_mesh_mode_t mode, sk_mesh_vertex_buffer_t* vb, size_t vertexCount, size_t vertexOffset, sk_data_t* uniforms, sk_flattenable_t** children, size_t childCount, const sk_rect_t* bounds, sk_string_t* error)
+		#if !USE_DELEGATES
+		#if USE_LIBRARY_IMPORT
+		[LibraryImport (SKIA)]
+		internal static partial sk_mesh_t sk_mesh_make (sk_meshspecification_t spec, SKMeshMode mode, sk_mesh_vertex_buffer_t vb, /* size_t */ IntPtr vertexCount, /* size_t */ IntPtr vertexOffset, sk_data_t uniforms, IntPtr children, /* size_t */ IntPtr childCount, IntPtr bounds, sk_string_t error);
+		#else // !USE_LIBRARY_IMPORT
+		[DllImport (SKIA, CallingConvention = CallingConvention.Cdecl)]
+		internal static extern sk_mesh_t sk_mesh_make (sk_meshspecification_t spec, SKMeshMode mode, sk_mesh_vertex_buffer_t vb, /* size_t */ IntPtr vertexCount, /* size_t */ IntPtr vertexOffset, sk_data_t uniforms, IntPtr children, /* size_t */ IntPtr childCount, IntPtr bounds, sk_string_t error);
+		#endif
+		#else
+		private partial class Delegates {
+			[UnmanagedFunctionPointer (CallingConvention.Cdecl)]
+			internal delegate sk_mesh_t sk_mesh_make (sk_meshspecification_t spec, SKMeshMode mode, sk_mesh_vertex_buffer_t vb, /* size_t */ IntPtr vertexCount, /* size_t */ IntPtr vertexOffset, sk_data_t uniforms, IntPtr children, /* size_t */ IntPtr childCount, IntPtr bounds, sk_string_t error);
+		}
+		private static Delegates.sk_mesh_make sk_mesh_make_delegate;
+		internal static sk_mesh_t sk_mesh_make (sk_meshspecification_t spec, SKMeshMode mode, sk_mesh_vertex_buffer_t vb, /* size_t */ IntPtr vertexCount, /* size_t */ IntPtr vertexOffset, sk_data_t uniforms, IntPtr children, /* size_t */ IntPtr childCount, IntPtr bounds, sk_string_t error) =>
+			(sk_mesh_make_delegate ??= GetSymbol<Delegates.sk_mesh_make> ("sk_mesh_make")).Invoke (spec, mode, vb, vertexCount, vertexOffset, uniforms, children, childCount, bounds, error);
+		#endif
+
+		// sk_mesh_t* sk_mesh_make_indexed(sk_meshspecification_t* spec, sk_mesh_mode_t mode, sk_mesh_vertex_buffer_t* vb, size_t vertexCount, size_t vertexOffset, sk_mesh_index_buffer_t* ib, size_t indexCount, size_t indexOffset, sk_data_t* uniforms, sk_flattenable_t** children, size_t childCount, const sk_rect_t* bounds, sk_string_t* error)
+		#if !USE_DELEGATES
+		#if USE_LIBRARY_IMPORT
+		[LibraryImport (SKIA)]
+		internal static partial sk_mesh_t sk_mesh_make_indexed (sk_meshspecification_t spec, SKMeshMode mode, sk_mesh_vertex_buffer_t vb, /* size_t */ IntPtr vertexCount, /* size_t */ IntPtr vertexOffset, sk_mesh_index_buffer_t ib, /* size_t */ IntPtr indexCount, /* size_t */ IntPtr indexOffset, sk_data_t uniforms, IntPtr children, /* size_t */ IntPtr childCount, IntPtr bounds, sk_string_t error);
+		#else // !USE_LIBRARY_IMPORT
+		[DllImport (SKIA, CallingConvention = CallingConvention.Cdecl)]
+		internal static extern sk_mesh_t sk_mesh_make_indexed (sk_meshspecification_t spec, SKMeshMode mode, sk_mesh_vertex_buffer_t vb, /* size_t */ IntPtr vertexCount, /* size_t */ IntPtr vertexOffset, sk_mesh_index_buffer_t ib, /* size_t */ IntPtr indexCount, /* size_t */ IntPtr indexOffset, sk_data_t uniforms, IntPtr children, /* size_t */ IntPtr childCount, IntPtr bounds, sk_string_t error);
+		#endif
+		#else
+		private partial class Delegates {
+			[UnmanagedFunctionPointer (CallingConvention.Cdecl)]
+			internal delegate sk_mesh_t sk_mesh_make_indexed (sk_meshspecification_t spec, SKMeshMode mode, sk_mesh_vertex_buffer_t vb, /* size_t */ IntPtr vertexCount, /* size_t */ IntPtr vertexOffset, sk_mesh_index_buffer_t ib, /* size_t */ IntPtr indexCount, /* size_t */ IntPtr indexOffset, sk_data_t uniforms, IntPtr children, /* size_t */ IntPtr childCount, IntPtr bounds, sk_string_t error);
+		}
+		private static Delegates.sk_mesh_make_indexed sk_mesh_make_indexed_delegate;
+		internal static sk_mesh_t sk_mesh_make_indexed (sk_meshspecification_t spec, SKMeshMode mode, sk_mesh_vertex_buffer_t vb, /* size_t */ IntPtr vertexCount, /* size_t */ IntPtr vertexOffset, sk_mesh_index_buffer_t ib, /* size_t */ IntPtr indexCount, /* size_t */ IntPtr indexOffset, sk_data_t uniforms, IntPtr children, /* size_t */ IntPtr childCount, IntPtr bounds, sk_string_t error) =>
+			(sk_mesh_make_indexed_delegate ??= GetSymbol<Delegates.sk_mesh_make_indexed> ("sk_mesh_make_indexed")).Invoke (spec, mode, vb, vertexCount, vertexOffset, ib, indexCount, indexOffset, uniforms, children, childCount, bounds, error);
+		#endif
+
+		// sk_mesh_vertex_buffer_t* sk_mesh_vertex_buffer_copy(const sk_mesh_vertex_buffer_t* buffer)
+		#if !USE_DELEGATES
+		#if USE_LIBRARY_IMPORT
+		[LibraryImport (SKIA)]
+		internal static partial sk_mesh_vertex_buffer_t sk_mesh_vertex_buffer_copy (sk_mesh_vertex_buffer_t buffer);
+		#else // !USE_LIBRARY_IMPORT
+		[DllImport (SKIA, CallingConvention = CallingConvention.Cdecl)]
+		internal static extern sk_mesh_vertex_buffer_t sk_mesh_vertex_buffer_copy (sk_mesh_vertex_buffer_t buffer);
+		#endif
+		#else
+		private partial class Delegates {
+			[UnmanagedFunctionPointer (CallingConvention.Cdecl)]
+			internal delegate sk_mesh_vertex_buffer_t sk_mesh_vertex_buffer_copy (sk_mesh_vertex_buffer_t buffer);
+		}
+		private static Delegates.sk_mesh_vertex_buffer_copy sk_mesh_vertex_buffer_copy_delegate;
+		internal static sk_mesh_vertex_buffer_t sk_mesh_vertex_buffer_copy (sk_mesh_vertex_buffer_t buffer) =>
+			(sk_mesh_vertex_buffer_copy_delegate ??= GetSymbol<Delegates.sk_mesh_vertex_buffer_copy> ("sk_mesh_vertex_buffer_copy")).Invoke (buffer);
+		#endif
+
+		// size_t sk_mesh_vertex_buffer_get_size(const sk_mesh_vertex_buffer_t* buffer)
+		#if !USE_DELEGATES
+		#if USE_LIBRARY_IMPORT
+		[LibraryImport (SKIA)]
+		internal static partial /* size_t */ IntPtr sk_mesh_vertex_buffer_get_size (sk_mesh_vertex_buffer_t buffer);
+		#else // !USE_LIBRARY_IMPORT
+		[DllImport (SKIA, CallingConvention = CallingConvention.Cdecl)]
+		internal static extern /* size_t */ IntPtr sk_mesh_vertex_buffer_get_size (sk_mesh_vertex_buffer_t buffer);
+		#endif
+		#else
+		private partial class Delegates {
+			[UnmanagedFunctionPointer (CallingConvention.Cdecl)]
+			internal delegate /* size_t */ IntPtr sk_mesh_vertex_buffer_get_size (sk_mesh_vertex_buffer_t buffer);
+		}
+		private static Delegates.sk_mesh_vertex_buffer_get_size sk_mesh_vertex_buffer_get_size_delegate;
+		internal static /* size_t */ IntPtr sk_mesh_vertex_buffer_get_size (sk_mesh_vertex_buffer_t buffer) =>
+			(sk_mesh_vertex_buffer_get_size_delegate ??= GetSymbol<Delegates.sk_mesh_vertex_buffer_get_size> ("sk_mesh_vertex_buffer_get_size")).Invoke (buffer);
+		#endif
+
+		// sk_mesh_vertex_buffer_t* sk_mesh_vertex_buffer_make(const void* data, size_t size)
+		#if !USE_DELEGATES
+		#if USE_LIBRARY_IMPORT
+		[LibraryImport (SKIA)]
+		internal static partial sk_mesh_vertex_buffer_t sk_mesh_vertex_buffer_make (IntPtr data, /* size_t */ IntPtr size);
+		#else // !USE_LIBRARY_IMPORT
+		[DllImport (SKIA, CallingConvention = CallingConvention.Cdecl)]
+		internal static extern sk_mesh_vertex_buffer_t sk_mesh_vertex_buffer_make (IntPtr data, /* size_t */ IntPtr size);
+		#endif
+		#else
+		private partial class Delegates {
+			[UnmanagedFunctionPointer (CallingConvention.Cdecl)]
+			internal delegate sk_mesh_vertex_buffer_t sk_mesh_vertex_buffer_make (IntPtr data, /* size_t */ IntPtr size);
+		}
+		private static Delegates.sk_mesh_vertex_buffer_make sk_mesh_vertex_buffer_make_delegate;
+		internal static sk_mesh_vertex_buffer_t sk_mesh_vertex_buffer_make (IntPtr data, /* size_t */ IntPtr size) =>
+			(sk_mesh_vertex_buffer_make_delegate ??= GetSymbol<Delegates.sk_mesh_vertex_buffer_make> ("sk_mesh_vertex_buffer_make")).Invoke (data, size);
+		#endif
+
+		// size_t sk_meshspecification_get_stride(const sk_meshspecification_t* spec)
+		#if !USE_DELEGATES
+		#if USE_LIBRARY_IMPORT
+		[LibraryImport (SKIA)]
+		internal static partial /* size_t */ IntPtr sk_meshspecification_get_stride (sk_meshspecification_t spec);
+		#else // !USE_LIBRARY_IMPORT
+		[DllImport (SKIA, CallingConvention = CallingConvention.Cdecl)]
+		internal static extern /* size_t */ IntPtr sk_meshspecification_get_stride (sk_meshspecification_t spec);
+		#endif
+		#else
+		private partial class Delegates {
+			[UnmanagedFunctionPointer (CallingConvention.Cdecl)]
+			internal delegate /* size_t */ IntPtr sk_meshspecification_get_stride (sk_meshspecification_t spec);
+		}
+		private static Delegates.sk_meshspecification_get_stride sk_meshspecification_get_stride_delegate;
+		internal static /* size_t */ IntPtr sk_meshspecification_get_stride (sk_meshspecification_t spec) =>
+			(sk_meshspecification_get_stride_delegate ??= GetSymbol<Delegates.sk_meshspecification_get_stride> ("sk_meshspecification_get_stride")).Invoke (spec);
+		#endif
+
+		// size_t sk_meshspecification_get_uniform_byte_size(const sk_meshspecification_t* spec)
+		#if !USE_DELEGATES
+		#if USE_LIBRARY_IMPORT
+		[LibraryImport (SKIA)]
+		internal static partial /* size_t */ IntPtr sk_meshspecification_get_uniform_byte_size (sk_meshspecification_t spec);
+		#else // !USE_LIBRARY_IMPORT
+		[DllImport (SKIA, CallingConvention = CallingConvention.Cdecl)]
+		internal static extern /* size_t */ IntPtr sk_meshspecification_get_uniform_byte_size (sk_meshspecification_t spec);
+		#endif
+		#else
+		private partial class Delegates {
+			[UnmanagedFunctionPointer (CallingConvention.Cdecl)]
+			internal delegate /* size_t */ IntPtr sk_meshspecification_get_uniform_byte_size (sk_meshspecification_t spec);
+		}
+		private static Delegates.sk_meshspecification_get_uniform_byte_size sk_meshspecification_get_uniform_byte_size_delegate;
+		internal static /* size_t */ IntPtr sk_meshspecification_get_uniform_byte_size (sk_meshspecification_t spec) =>
+			(sk_meshspecification_get_uniform_byte_size_delegate ??= GetSymbol<Delegates.sk_meshspecification_get_uniform_byte_size> ("sk_meshspecification_get_uniform_byte_size")).Invoke (spec);
+		#endif
+
+		// sk_meshspecification_t* sk_meshspecification_make(const sk_meshspecification_attribute_t* attributes, size_t attributeCount, size_t vertexStride, const sk_meshspecification_varying_t* varyings, size_t varyingCount, const sk_string_t* vs, const sk_string_t* fs, sk_colorspace_t* cs, sk_alphatype_t at, sk_string_t* error)
+		#if !USE_DELEGATES
+		#if USE_LIBRARY_IMPORT
+		[LibraryImport (SKIA)]
+		internal static partial sk_meshspecification_t sk_meshspecification_make (IntPtr attributes, /* size_t */ IntPtr attributeCount, /* size_t */ IntPtr vertexStride, IntPtr varyings, /* size_t */ IntPtr varyingCount, sk_string_t vs, sk_string_t fs, sk_colorspace_t cs, SKAlphaType at, sk_string_t error);
+		#else // !USE_LIBRARY_IMPORT
+		[DllImport (SKIA, CallingConvention = CallingConvention.Cdecl)]
+		internal static extern sk_meshspecification_t sk_meshspecification_make (IntPtr attributes, /* size_t */ IntPtr attributeCount, /* size_t */ IntPtr vertexStride, IntPtr varyings, /* size_t */ IntPtr varyingCount, sk_string_t vs, sk_string_t fs, sk_colorspace_t cs, SKAlphaType at, sk_string_t error);
+		#endif
+		#else
+		private partial class Delegates {
+			[UnmanagedFunctionPointer (CallingConvention.Cdecl)]
+			internal delegate sk_meshspecification_t sk_meshspecification_make (IntPtr attributes, /* size_t */ IntPtr attributeCount, /* size_t */ IntPtr vertexStride, IntPtr varyings, /* size_t */ IntPtr varyingCount, sk_string_t vs, sk_string_t fs, sk_colorspace_t cs, SKAlphaType at, sk_string_t error);
+		}
+		private static Delegates.sk_meshspecification_make sk_meshspecification_make_delegate;
+		internal static sk_meshspecification_t sk_meshspecification_make (IntPtr attributes, /* size_t */ IntPtr attributeCount, /* size_t */ IntPtr vertexStride, IntPtr varyings, /* size_t */ IntPtr varyingCount, sk_string_t vs, sk_string_t fs, sk_colorspace_t cs, SKAlphaType at, sk_string_t error) =>
+			(sk_meshspecification_make_delegate ??= GetSymbol<Delegates.sk_meshspecification_make> ("sk_meshspecification_make")).Invoke (attributes, attributeCount, vertexStride, varyings, varyingCount, vs, fs, cs, at, error);
+		#endif
+
+		// void sk_meshspecification_ref(sk_meshspecification_t* spec)
+		#if !USE_DELEGATES
+		#if USE_LIBRARY_IMPORT
+		[LibraryImport (SKIA)]
+		internal static partial void sk_meshspecification_ref (sk_meshspecification_t spec);
+		#else // !USE_LIBRARY_IMPORT
+		[DllImport (SKIA, CallingConvention = CallingConvention.Cdecl)]
+		internal static extern void sk_meshspecification_ref (sk_meshspecification_t spec);
+		#endif
+		#else
+		private partial class Delegates {
+			[UnmanagedFunctionPointer (CallingConvention.Cdecl)]
+			internal delegate void sk_meshspecification_ref (sk_meshspecification_t spec);
+		}
+		private static Delegates.sk_meshspecification_ref sk_meshspecification_ref_delegate;
+		internal static void sk_meshspecification_ref (sk_meshspecification_t spec) =>
+			(sk_meshspecification_ref_delegate ??= GetSymbol<Delegates.sk_meshspecification_ref> ("sk_meshspecification_ref")).Invoke (spec);
+		#endif
+
+		// void sk_meshspecification_unref(sk_meshspecification_t* spec)
+		#if !USE_DELEGATES
+		#if USE_LIBRARY_IMPORT
+		[LibraryImport (SKIA)]
+		internal static partial void sk_meshspecification_unref (sk_meshspecification_t spec);
+		#else // !USE_LIBRARY_IMPORT
+		[DllImport (SKIA, CallingConvention = CallingConvention.Cdecl)]
+		internal static extern void sk_meshspecification_unref (sk_meshspecification_t spec);
+		#endif
+		#else
+		private partial class Delegates {
+			[UnmanagedFunctionPointer (CallingConvention.Cdecl)]
+			internal delegate void sk_meshspecification_unref (sk_meshspecification_t spec);
+		}
+		private static Delegates.sk_meshspecification_unref sk_meshspecification_unref_delegate;
+		internal static void sk_meshspecification_unref (sk_meshspecification_t spec) =>
+			(sk_meshspecification_unref_delegate ??= GetSymbol<Delegates.sk_meshspecification_unref> ("sk_meshspecification_unref")).Invoke (spec);
 		#endif
 
 		#endregion
@@ -20187,6 +20502,76 @@ namespace SkiaSharp {
 
 	}
 
+	// sk_meshspecification_attribute_t
+	[StructLayout (LayoutKind.Sequential)]
+	internal unsafe partial struct SKMeshSpecificationAttributeNative : IEquatable<SKMeshSpecificationAttributeNative> {
+		// public sk_meshspecification_attribute_type_t fType
+		public SKMeshSpecificationAttributeType fType;
+
+		// public size_t fOffset
+		public /* size_t */ IntPtr fOffset;
+
+		// public const char* fName
+		public /* char */ void* fName;
+
+		public readonly bool Equals (SKMeshSpecificationAttributeNative obj) =>
+#pragma warning disable CS8909
+			fType == obj.fType && fOffset == obj.fOffset && fName == obj.fName;
+#pragma warning restore CS8909
+
+		public readonly override bool Equals (object obj) =>
+			obj is SKMeshSpecificationAttributeNative f && Equals (f);
+
+		public static bool operator == (SKMeshSpecificationAttributeNative left, SKMeshSpecificationAttributeNative right) =>
+			left.Equals (right);
+
+		public static bool operator != (SKMeshSpecificationAttributeNative left, SKMeshSpecificationAttributeNative right) =>
+			!left.Equals (right);
+
+		public readonly override int GetHashCode ()
+		{
+			var hash = new HashCode ();
+			hash.Add (fType);
+			hash.Add (fOffset);
+			hash.Add (fName);
+			return hash.ToHashCode ();
+		}
+
+	}
+
+	// sk_meshspecification_varying_t
+	[StructLayout (LayoutKind.Sequential)]
+	internal unsafe partial struct SKMeshSpecificationVaryingNative : IEquatable<SKMeshSpecificationVaryingNative> {
+		// public sk_meshspecification_varying_type_t fType
+		public SKMeshSpecificationVaryingType fType;
+
+		// public const char* fName
+		public /* char */ void* fName;
+
+		public readonly bool Equals (SKMeshSpecificationVaryingNative obj) =>
+#pragma warning disable CS8909
+			fType == obj.fType && fName == obj.fName;
+#pragma warning restore CS8909
+
+		public readonly override bool Equals (object obj) =>
+			obj is SKMeshSpecificationVaryingNative f && Equals (f);
+
+		public static bool operator == (SKMeshSpecificationVaryingNative left, SKMeshSpecificationVaryingNative right) =>
+			left.Equals (right);
+
+		public static bool operator != (SKMeshSpecificationVaryingNative left, SKMeshSpecificationVaryingNative right) =>
+			!left.Equals (right);
+
+		public readonly override int GetHashCode ()
+		{
+			var hash = new HashCode ();
+			hash.Add (fType);
+			hash.Add (fName);
+			return hash.ToHashCode ();
+		}
+
+	}
+
 	// sk_pngencoder_options_t
 	[StructLayout (LayoutKind.Sequential)]
 	public readonly unsafe partial struct SKPngEncoderOptions : IEquatable<SKPngEncoderOptions> {
@@ -21163,6 +21548,48 @@ namespace SkiaSharp {
 		Transparent = 1,
 		// FIXED_COLOR_SK_LATTICE_RECT_TYPE = 2
 		FixedColor = 2,
+	}
+
+	// sk_mesh_mode_t
+	public enum SKMeshMode {
+		// TRIANGLES_SK_MESH_MODE = 0
+		Triangles = 0,
+		// TRIANGLE_STRIP_SK_MESH_MODE = 1
+		TriangleStrip = 1,
+	}
+
+	// sk_meshspecification_attribute_type_t
+	public enum SKMeshSpecificationAttributeType {
+		// FLOAT_SK_MESHSPECIFICATION_ATTRIBUTE_TYPE = 0
+		Float = 0,
+		// FLOAT2_SK_MESHSPECIFICATION_ATTRIBUTE_TYPE = 1
+		Float2 = 1,
+		// FLOAT3_SK_MESHSPECIFICATION_ATTRIBUTE_TYPE = 2
+		Float3 = 2,
+		// FLOAT4_SK_MESHSPECIFICATION_ATTRIBUTE_TYPE = 3
+		Float4 = 3,
+		// UBYTE4_UNORM_SK_MESHSPECIFICATION_ATTRIBUTE_TYPE = 4
+		Ubyte4Unorm = 4,
+	}
+
+	// sk_meshspecification_varying_type_t
+	public enum SKMeshSpecificationVaryingType {
+		// FLOAT_SK_MESHSPECIFICATION_VARYING_TYPE = 0
+		Float = 0,
+		// FLOAT2_SK_MESHSPECIFICATION_VARYING_TYPE = 1
+		Float2 = 1,
+		// FLOAT3_SK_MESHSPECIFICATION_VARYING_TYPE = 2
+		Float3 = 2,
+		// FLOAT4_SK_MESHSPECIFICATION_VARYING_TYPE = 3
+		Float4 = 3,
+		// HALF_SK_MESHSPECIFICATION_VARYING_TYPE = 4
+		Half = 4,
+		// HALF2_SK_MESHSPECIFICATION_VARYING_TYPE = 5
+		Half2 = 5,
+		// HALF3_SK_MESHSPECIFICATION_VARYING_TYPE = 6
+		Half3 = 6,
+		// HALF4_SK_MESHSPECIFICATION_VARYING_TYPE = 7
+		Half4 = 7,
 	}
 
 	// sk_mipmap_mode_t
