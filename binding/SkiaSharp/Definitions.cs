@@ -60,6 +60,9 @@ namespace SkiaSharp
 		Srgba8888 = 22,
 		R8Unorm = 23,
 		Rgba10x6 = 24,
+		Bgra10101010XR = 25,
+		RgbF16F16F16x = 26,
+		R16Unorm = 27,
 	}
 
 	public static partial class SkiaExtensions
@@ -91,6 +94,7 @@ namespace SkiaSharp
 				SKColorType.Rg88 => 2,
 				SKColorType.Alpha16 => 2,
 				SKColorType.AlphaF16 => 2,
+				SKColorType.R16Unorm => 2,
 				// 4
 				SKColorType.Bgra8888 => 4,
 				SKColorType.Bgra1010102 => 4,
@@ -108,6 +112,8 @@ namespace SkiaSharp
 				SKColorType.RgbaF16 => 8,
 				SKColorType.Rgba16161616 => 8,
 				SKColorType.Rgba10x6 => 8,
+				SKColorType.Bgra10101010XR => 8,
+				SKColorType.RgbF16F16F16x => 8,
 				// 16
 				SKColorType.RgbaF32 => 16,
 				//
@@ -129,6 +135,7 @@ namespace SkiaSharp
 				SKColorType.Rg88 => 1,
 				SKColorType.Alpha16 => 1,
 				SKColorType.AlphaF16 => 1,
+				SKColorType.R16Unorm => 1,
 				// 2
 				SKColorType.Bgra8888 => 2,
 				SKColorType.Bgra1010102 => 2,
@@ -146,6 +153,8 @@ namespace SkiaSharp
 				SKColorType.RgbaF16 => 3,
 				SKColorType.Rgba16161616 => 3,
 				SKColorType.Rgba10x6 => 3,
+				SKColorType.Bgra10101010XR => 3,
+				SKColorType.RgbF16F16F16x => 3,
 				// 4
 				SKColorType.RgbaF32 => 4,
 				//
@@ -181,6 +190,7 @@ namespace SkiaSharp
 				case SKColorType.RgbaF32:
 				case SKColorType.Rgba16161616:
 				case SKColorType.Rgba10x6:
+				case SKColorType.Bgra10101010XR:
 					break;
 
 				// opaque
@@ -194,6 +204,8 @@ namespace SkiaSharp
 				case SKColorType.Bgr101010x:
 				case SKColorType.Bgr101010xXR:
 				case SKColorType.R8Unorm:
+				case SKColorType.R16Unorm:
+				case SKColorType.RgbF16F16F16x:
 					alphaType = SKAlphaType.Opaque;
 					break;
 
@@ -521,9 +533,6 @@ namespace SkiaSharp
 
 		public SKPngEncoderOptions (SKPngEncoderFilterFlags filterFlags, int zLibLevel)
 		{
-			fICCProfile = default;
-			fICCProfileDescription = default;
-
 			fFilterFlags = filterFlags;
 			fZLibLevel = zLibLevel;
 			fComments = null;
@@ -545,9 +554,9 @@ namespace SkiaSharp
 
 		public SKJpegEncoderOptions (int quality)
 		{
-			fICCProfile = default;
-			fICCProfileDescription = default;
 			xmpMetadata = default;
+			fOrigin = default;
+			fHasOrigin = default;
 
 			fQuality = quality;
 			fDownsample = SKJpegEncoderDownsample.Downsample420;
@@ -556,9 +565,9 @@ namespace SkiaSharp
 
 		public SKJpegEncoderOptions (int quality, SKJpegEncoderDownsample downsample, SKJpegEncoderAlphaOption alphaOption)
 		{
-			fICCProfile = default;
-			fICCProfileDescription = default;
 			xmpMetadata = default;
+			fOrigin = default;
+			fHasOrigin = default;
 
 			fQuality = quality;
 			fDownsample = downsample;
@@ -583,9 +592,6 @@ namespace SkiaSharp
 
 		public SKWebpEncoderOptions (SKWebpEncoderCompression compression, float quality)
 		{
-			fICCProfile = default;
-			fICCProfileDescription = default;
-
 			fCompression = compression;
 			fQuality = quality;
 		}

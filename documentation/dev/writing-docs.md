@@ -6,9 +6,11 @@ SkiaSharp provides two types of documentation: concept docs and API docs.
 
 ## Concept Docs
 
-The concept docs are on the `docs` branch of this repository and published to:
+The conceptual docs live on the `main` branch under `documentation/conceptual/` and are published to:
 
-- https://mono.github.io/SkiaSharp/
+- https://mono.github.io/SkiaSharp/docs/
+
+See [site.md](site.md) for how to build, preview, and customize the docs site.
 
 ## API Docs
 
@@ -105,8 +107,8 @@ Once you are happy with your changes, push them to your fork of [`mono/SkiaSharp
 
 For detailed XML documentation patterns and review criteria, see:
 
-- [`.github/skills/api-docs/references/patterns.md`](../../.github/skills/api-docs/references/patterns.md) — XML syntax and examples
-- [`.github/skills/api-docs/references/checklist.md`](../../.github/skills/api-docs/references/checklist.md) — Review severity criteria
+- [`.claude/skills/api-docs/references/patterns.md`](../../.claude/skills/api-docs/references/patterns.md) — XML syntax and examples
+- [`.claude/skills/api-docs/references/checklist.md`](../../.claude/skills/api-docs/references/checklist.md) — Review severity criteria
 
 ## Cake Targets Reference
 

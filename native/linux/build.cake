@@ -15,11 +15,19 @@ var VERIFY_EXCLUDED = Argument("verifyExcluded", Argument("verifyexcluded", ""))
 var VERIFY_INCLUDED = Argument("verifyIncluded", Argument("verifyincluded", ""))
     .ToLower().Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
 
-var VERIFY_GLIBC_MAX = Argument("verifyGlibcMax", Argument("verifyglibcmax", "2.28"));
+var VERIFY_GLIBC_MAX = Argument("verifyGlibcMax", Argument("verifyglibcmax", ""));
 
 string CC = Argument("cc", EnvironmentVariable("CC"));
 string CXX = Argument("cxx", EnvironmentVariable("CXX"));
 string AR = Argument("ar", EnvironmentVariable("AR"));
+
+string GetSkiaArch(string arch) =>
+    arch switch {
+        // Skia's GN files use "loong64", while the rest of our build and packaging
+        // pipeline uses the more explicit "loongarch64".
+        "loongarch64" => "loong64",
+        _ => arch,
+    };
 
 string VARIANT = string.IsNullOrEmpty(BUILD_VARIANT) ? "linux" : BUILD_VARIANT?.Trim();
 
@@ -62,6 +70,8 @@ Task("libSkiaSharp")
     foreach (var arch in BUILD_ARCH) {
         if (Skip(arch)) return;
 
+        var skiaArch = GetSkiaArch(arch);
+
         var soname = GetVersion("libSkiaSharp", "soname");
         var map = MakeAbsolute((FilePath)"libSkiaSharp/libSkiaSharp.map");
 
@@ -74,20 +84,27 @@ Task("libSkiaSharp")
             : $"";
 
         // Architecture-specific Spectre mitigation flags
+        // -mretpoline requires Clang; -mharden-sls=all works with both GCC and Clang
         var spectreFlags = arch switch {
             "x64" or "x86" => ", '-mretpoline'",
             "arm" or "arm64" => ", '-mharden-sls=all'",
             _ => ""  // RISC-V, LoongArch - no standard flags yet
         };
 
+        // Bionic (Android NDK) builds need SK_BUILD_FOR_UNIX to prevent the
+        // NDK's __ANDROID__ define from suppressing SkDebugf (stdio port).
+        // Fontconfig is not available on Bionic.
+        var isBionic = VARIANT.ToLower().StartsWith("bionic");
+        var bionicDefine = isBionic ? ", '-DSK_BUILD_FOR_UNIX'" : "";
+        var bionicArgs = isBionic ? "skia_use_fontconfig=false " : "";
+
         GnNinja($"{VARIANT}/{arch}", "SkiaSharp",
             $"target_os='linux' " +
-            $"target_cpu='{arch}' " +
+            $"target_cpu='{skiaArch}' " +
             $"skia_enable_ganesh={(SUPPORT_GPU ? "true" : "false")} " +
             $"skia_use_harfbuzz=false " +
             $"skia_use_icu=false " +
             $"skia_use_piex=true " +
-            $"skia_use_sfntly=false " +
             $"skia_use_system_expat=false " +
             $"skia_use_system_freetype2=false " +
             $"skia_use_system_libjpeg_turbo=false " +
@@ -96,8 +113,9 @@ Task("libSkiaSharp")
             $"skia_use_system_zlib=false " +
             $"skia_enable_skottie=true " +
             $"skia_use_vulkan={SUPPORT_VULKAN} ".ToLower() +
+            bionicArgs +
             $"extra_asmflags=[] " +
-            $"extra_cflags=[ '-DSKIA_C_DLL', '-DHAVE_SYSCALL_GETRANDOM', '-DXML_DEV_URANDOM'{spectreFlags}{wordSizeDefine} ] " +
+            $"extra_cflags=[ '-DSKIA_C_DLL', '-DHAVE_SYSCALL_GETRANDOM', '-DXML_DEV_URANDOM'{spectreFlags}{wordSizeDefine}{bionicDefine} ] " +
             $"extra_ldflags=[ '-static-libstdc++', '-static-libgcc', '-Wl,--version-script={map}' ] " +
             COMPILERS +
             $"linux_soname_version='{soname}' " +
@@ -121,15 +139,17 @@ Task("libHarfBuzzSharp")
     foreach (var arch in BUILD_ARCH) {
         if (Skip(arch)) return;
 
+        var skiaArch = GetSkiaArch(arch);
+
         var soname = GetVersion("HarfBuzz", "soname");
         var map = MakeAbsolute((FilePath)"libHarfBuzzSharp/libHarfBuzzSharp.map");
 
         GnNinja($"{VARIANT}/{arch}", "HarfBuzzSharp",
             $"target_os='linux' " +
-            $"target_cpu='{arch}' " +
+            $"target_cpu='{skiaArch}' " +
             $"visibility_hidden=false " +
             $"extra_asmflags=[] " +
-            $"extra_cflags=[] " +
+            $"extra_cflags=[ {(VARIANT.ToLower().StartsWith("bionic") ? "'-DSK_BUILD_FOR_UNIX'" : "")} ] " +
             $"extra_ldflags=[ '-static-libstdc++', '-static-libgcc', '-Wl,--version-script={map}' ] " +
             COMPILERS +
             $"linux_soname_version='{soname}' " +
